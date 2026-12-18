@@ -1,0 +1,2 @@
+{ "name": "C.A.R.E Guardian", "short_name": "C.A.R.E", "start_url": "/", "display": "standalone", "background_color": "#060a11", "theme_color": "#060a11",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }] }
