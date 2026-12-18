@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { ComponentProps } from "react";
 import { useShell } from "./ShellContext";
 
-// A Link that plays the spatial page transition before navigating.
+// A Link that navigates through the shell (scrolls to top when you tap the current page).
 export function NavLink({ href, onClick, ...rest }: ComponentProps<typeof Link>) {
   const { navigate } = useShell();
   return (

@@ -5,7 +5,7 @@ import { useControls } from "@/context/ControlsContext";
 import { useLive } from "@/context/LiveContext";
 import { useShell } from "@/components/shell/ShellContext";
 import { NavLink } from "@/components/shell/NavLink";
-import { Ecg, Gauge, LiveChart, Section, Toggle } from "@/components/ui/kit";
+import { Gauge, LiveChart, Toggle } from "@/components/ui/kit";
 import dynamic from "next/dynamic";
 const LiveMap = dynamic(() => import("@/components/location/LiveMap").then((m) => m.LiveMap), { ssr: false, loading: () => <div className="lm-loading" /> });
 import { timeAgo } from "@/lib/utils";
@@ -30,7 +30,7 @@ export default function Home() {
     <div className="home">
       <header className="home-head">
         <p className="eyebrow">{patient.name} · {state.connected ? `updated ${timeAgo(state.lastUpdate)}` : "waiting for the wheelchair"}</p>
-        <h1 className="hero-title">{greet()},<br /><em>{active.length || pending.length ? "a few things need you." : "all is calm."}</em></h1>
+        <h1 className="hero-title">{greet()}. <em>{active.length || pending.length ? "A few things need you." : "All is calm."}</em></h1>
       </header>
 
       <div className="bento">
@@ -52,7 +52,6 @@ export default function Home() {
 
         <section className="tile t-chart"><LiveChart values={history.map((x) => x.hr)} min={45} max={140} unit=" bpm" label="Heart rate trend" hue="ember" height={170} /></section>
 
-        <section className="tile t-ecg glass ecg-card"><Ecg bpm={hr.value} height={70} /><small>Beat rate is measured from the sensor; the wave shape is illustrative, not a medical ECG.</small></section>
 
         <section className="tile t-loc glass">
           <div className="t-loc-h"><span>Live location</span><NavLink href="/location">Open map</NavLink></div>
@@ -91,7 +90,7 @@ export default function Home() {
           </ul>
         </section>
 
-        <NavLink href="/live-monitor" className="tile t-cam">
+        <NavLink href="/live-monitor" className="tile t-cam glass">
           <span className="cam-badge"><i /> {cams} added</span>
           <Camera size={30} />
           <strong>Camera</strong>

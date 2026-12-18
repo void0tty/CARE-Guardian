@@ -1,5 +1,5 @@
 // C.A.R.E service worker: lets the app open with no internet (last known pages), caches map tiles you have viewed.
-const V = "care-v6", TILES = "care-tiles-v1", MAX_TILES = 600;
+const V = "care-v7", TILES = "care-tiles-v1", MAX_TILES = 600;
 self.addEventListener("install", (e) => { self.skipWaiting(); });
 self.addEventListener("activate", (e) => { e.waitUntil((async () => { for (const k of await caches.keys()) if (k !== V && k !== TILES) await caches.delete(k); await self.clients.claim(); })()); });
 async function trim(c) { const ks = await c.keys(); if (ks.length > MAX_TILES) for (const k of ks.slice(0, ks.length - MAX_TILES)) await c.delete(k); }

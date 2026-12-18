@@ -57,3 +57,9 @@ The server starts its own MQTT broker (port 1883, LAN only) and announces itself
 
 ## v6.8
 Talk page: sections (Everything / Patient / AI / Family / Requests) with counts, and a Clear button (owner) that deletes the current section; every open browser updates immediately. Settings > Advanced > Delete Conversation now also updates open pages.
+
+## v7.0 — "Calm Glass" redesign
+- New simple, soft look (light-blue glass). **Light, dark or follow the device** (switch in the sidebar / top bar / Settings > Account).
+- Desktop: left sidebar. Phone: top bar + bottom tab bar (Home, Health, Talk, Alerts, More). The macOS-style dock, menu bar and ⌘K search are gone.
+- All pages restyled the same way (Home, Health, Talk, Alerts, Wheelchair, Location, Home control, Camera, History, Settings, Login).
+- Update: unzip over the old folder, then `npm run fast` (the service worker cache is now `care-v7`).

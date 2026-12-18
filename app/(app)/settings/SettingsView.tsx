@@ -1,4 +1,5 @@
 "use client";
+import { ThemeSwitch } from "@/components/shell/ThemeSwitch";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Bell, Check, Database, HeartPulse, KeyRound, LogOut, Plug, Plus, ShieldAlert, Trash2, UserRound, Users, Wrench } from "lucide-react";
@@ -71,6 +72,10 @@ function Account({ say }: P) {
   const add = async () => { const r = await api("/api/users", "POST", nu); say(r.ok, r.ok ? "Person added" : r.data.error); if (r.ok) { setNu({ name: "", username: "", password: "", role: "guardian" }); load(); } };
   return (
     <>
+      <div className="page-card">
+        <div className="card-h"><h3>Appearance</h3></div>
+        <div className="settings-row"><div><strong>Theme</strong><p>Light, dark, or follow this device. Saved on this device only.</p></div><ThemeSwitch /></div>
+      </div>
       <div className="page-card">
         <div className="card-h"><h3>You</h3></div>
         <div className="profile-card"><div className="avatar-lg">{me.name.split(" ").map((p) => p[0]).join("").slice(0, 2).toUpperCase()}</div><div><strong>{me.name}</strong><p className="muted-note">@{me.username} · {me.role}</p></div><button className="pill-btn" style={{ marginLeft: "auto" }} onClick={logout}><LogOut size={15} />Sign out</button></div>

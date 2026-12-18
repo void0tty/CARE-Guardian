@@ -3,6 +3,7 @@ import { useState } from "react";
 import { ArrowRight, Eye, EyeOff, Loader2, ShieldCheck } from "lucide-react";
 import { BrandMark } from "@/components/layout/BrandMark";
 import { Ambient } from "@/components/shell/Ambient";
+import { ThemeSwitch } from "@/components/shell/ThemeSwitch";
 
 export function AuthForm({ setup }: { setup: boolean }) {
   const [name, setName] = useState(""); const [username, setU] = useState(""); const [password, setP] = useState(""); const [confirm, setC] = useState("");
@@ -21,9 +22,10 @@ export function AuthForm({ setup }: { setup: boolean }) {
   return (
     <>
       <Ambient />
+      <div className="auth-theme"><ThemeSwitch /></div>
       <main className="auth">
         <section className="auth-card glass" aria-labelledby="auth-h">
-          <div className="auth-brand"><BrandMark size={26} /><strong>C.A.R.E</strong><span>Guardian</span></div>
+          <div className="auth-brand"><span className="sb-mark"><BrandMark size={20} /></span><strong>C.A.R.E</strong><span>Guardian</span></div>
           <h1 id="auth-h">{setup ? <>Set up your <em>care hub</em></> : <>Welcome <em>back</em></>}</h1>
           <p className="auth-sub">{setup ? "Create the owner account. You can add family members and caregivers afterwards." : "Sign in to see how the patient is doing."}</p>
           <form onSubmit={submit} noValidate>

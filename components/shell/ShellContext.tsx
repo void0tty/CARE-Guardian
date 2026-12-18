@@ -3,7 +3,6 @@ import { createContext, useContext } from "react";
 
 export interface ShellValue {
   navigate: (href: string) => void;
-  openSpotlight: () => void;
   requestStop: () => void; // opens the shared emergency-stop confirmation
   pathname: string;
 }

@@ -6,7 +6,7 @@
 
 **Web dashboard for the C.A.R.E smart wheelchair. Family and caregivers can watch, talk and help from any phone or laptop.**
 
-![version](https://img.shields.io/badge/version-Version 1 (v6.8)-4f8ff7)
+![version](https://img.shields.io/badge/version-Version 2 (v7.0)-4f8ff7)
 ![Next.js](https://img.shields.io/badge/Next.js-14-black)
 ![Node](https://img.shields.io/badge/Node.js-18%2B-3c873a)
 ![platform](https://img.shields.io/badge/runs%20on-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)
