@@ -27,6 +27,7 @@ function hub(): Hub {
   return g.__careHub;
 }
 const emit = (type: string, data: unknown) => hub().em.emit("msg", { type, data });
+export const emitLive = emit;
 const num = (v: unknown) => (typeof v === "number" && isFinite(v) ? v : undefined);
 
 function noteGps(lat: number, lng: number, src: string, extra: Partial<GpsPoint> = {}) {

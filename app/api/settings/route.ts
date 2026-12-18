@@ -2,7 +2,7 @@ import { guard, json } from "@/lib/server/auth";
 import { db, save, Settings } from "@/lib/server/db";
 import { reconnect, testBroker, publishConfig, publishHomeList } from "@/lib/server/bridge";
 export const dynamic = "force-dynamic";
-const redact = (s: Settings) => ({ ...s, ai: undefined, mqtt: { ...s.mqtt, password: s.mqtt.password ? "••••••••" : "" } });
+const redact = (s: Settings) => ({ ...s, ai: undefined, eye: undefined, mqtt: { ...s.mqtt, password: s.mqtt.password ? "••••••••" : "" } });
 export async function GET() { const g = guard(); if ("res" in g) return g.res; return json({ settings: redact(db().settings) }); }
 const str = (v: unknown, n = 200) => String(v ?? "").slice(0, n);
 export async function PUT(req: Request) {

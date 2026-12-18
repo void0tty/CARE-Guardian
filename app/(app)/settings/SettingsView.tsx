@@ -49,7 +49,7 @@ export function SettingsView() {
               {tab === "notifications" && <Notify say={say} />}
               {tab === "profile" && <Profile say={say} />}
               {tab === "data" && <Data say={say} />}
-              {tab === "advanced" && <Advanced say={say} />}
+              {tab === "advanced" && <><EyeLinkCard say={say} /><Advanced say={say} /></>}
               {!isOwner && tab !== "account" && tab !== "notifications" && tab !== "advanced" && <p className="muted-note" style={{ marginTop: 14 }}>Only the owner can change this.</p>}
             </>
           )}
@@ -190,6 +190,37 @@ function Limits({ say }: P) {
       <div className="card-h"><h3>When to raise a health alert</h3></div>
       {LIM.map(([k, l, u]) => <Row key={k} title={l} hint={`Unit: ${u}`}><input className="set-input num" type="number" value={t[k]} disabled={!isOwner} aria-label={l} onChange={(e) => setT({ ...t, [k]: Number(e.target.value) })} /></Row>)}
       {isOwner && <div className="btn-row"><button className="pill-btn" onClick={() => setT(thresholds)}>Reset</button><button className="pill-btn primary" onClick={() => { setThresholds(t); say(true, "Limits saved"); }}>Save limits</button></div>}
+    </div>
+  );
+}
+
+
+/* ------------------------------------------------ VoiceEye link (owner) */
+function EyeLinkCard({ say }: P) {
+  const { isOwner } = useLive();
+  const [info, setInfo] = useState<{ code: string; lastSeen: number | null; bases: string[]; pairUntil: number } | null>(null);
+  const [now, setNow] = useState(Date.now());
+  const load = async (fresh = false) => { const r = await api<{ code: string; lastSeen: number | null; bases: string[]; pairUntil: number }>(`/api/eye?setup=${fresh ? "new" : "1"}`); if (r.ok) setInfo(r.data); };
+  useEffect(() => { if (isOwner) load(); }, [isOwner]);
+  const pairing = !!info?.pairUntil && info.pairUntil > now;
+  useEffect(() => { if (!pairing) return; const t = setInterval(() => { setNow(Date.now()); load(); }, 1500); return () => clearInterval(t); }, [pairing]);
+  const pair = async () => { const r = await api<{ pairUntil: number }>("/api/eye", "POST", { pair: "open" }); if (r.ok) { setNow(Date.now()); setInfo((i) => i && { ...i, pairUntil: r.data.pairUntil }); say(true, "Pairing open for 2 minutes"); } };
+  if (!isOwner) return null;
+  const link = (b: string) => `http://localhost:8765/index.html#guardian=${encodeURIComponent(b)}&code=${info?.code || ""}`;
+  const copy = (t: string) => { navigator.clipboard?.writeText(t); say(true, "Copied"); };
+  return (
+    <div className="page-card"><div className="card-h"><h3>VoiceEye link</h3></div>
+      <p className="muted-note" style={{ margin: "0 0 10px" }}>Everything the patient does with their eyes (needs, calls, spoken text, lights, messages) shows up here as alerts and in History.</p>
+      <Row title="Pair VoiceEye" hint={pairing ? `Waiting for VoiceEye… ${Math.max(0, Math.ceil((info!.pairUntil - now) / 1000))} s. Open VoiceEye on the same WiFi; it finds this app and links by itself.` : "Press, then start VoiceEye on the same WiFi. It finds this app and links by itself."}>
+        <button className="pill-btn" disabled={pairing} onClick={pair}>{pairing ? "Waiting…" : "Pair VoiceEye"}</button>
+      </Row>
+      <Row title="Link code" hint={info?.lastSeen ? `VoiceEye last seen ${new Date(info.lastSeen).toLocaleString()}` : "VoiceEye has not connected yet"}><code style={{ fontWeight: 700, letterSpacing: ".06em" }}>{info?.code || "…"}</code></Row>
+      {(info?.bases || []).map((b) => (
+        <Row key={b} title={"Manual link: " + (/localhost|127\.0\.0\.1/.test(b) ? "this computer" : `phone on WiFi (${b.replace(/^https?:\/\//, "")})`)} hint={link(b)}>
+          <button className="pill-btn" onClick={() => copy(link(b))}>Copy link</button>
+        </Row>
+      ))}
+      <div className="btn-row"><button className="pill-btn" onClick={async () => { if (confirm("Make a new code? VoiceEye must be linked again.")) { await load(true); say(true, "New code made"); } }}>New code</button></div>
     </div>
   );
 }

@@ -19,6 +19,7 @@ export interface Settings {
   cameras: { id: string; name: string; location: string; url: string }[];
   thresholds?: Record<string, number>;
   ai?: { geminiKey: string; updatedAt: number; sentAt?: number; ackAt?: number; ackLast4?: string };
+  eye?: { code: string; createdAt: number; lastSeen?: number; pairUntil?: number };
 }
 export interface GpsPoint { ts: number; lat: number; lng: number; sat?: number; spd?: number; alt?: number; src: string }
 interface DB { gps: GpsPoint[]; v: 1; users: User[]; chat: ChatMsg[]; events: EventRec[]; vitals: VitalsRec[]; settings: Settings }
